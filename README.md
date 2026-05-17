@@ -25,4 +25,7 @@ yarn start
 
 - `GET /health` - Sağlık kontrolü
 - `GET /api/manga` - Tüm mangaları listele
-- `GET /api/manga/:id` - ID'ye göre manga getir
+- `GET /api/manga/search?q=query` - Manga ara
+- `GET /api/manga/:id` - Manga detayı
+- `GET /api/manga/:id/chapters/:chapter` - Bölüm detayı
+- `GET /media/:mangaFolder/:chapter/:filename` - Görsel dosyası
