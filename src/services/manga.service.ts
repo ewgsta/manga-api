@@ -10,6 +10,14 @@ import { buildImageUrl, buildCoverUrl } from '../utils/url.helper';
 
 const MEDIA_PATH = join(process.cwd(), 'src/db/media');
 
+interface Stats {
+  totalManga: number;
+  totalChapters: number;
+  totalPages: number;
+  averageChaptersPerManga: number;
+  averagePagesPerChapter: number;
+}
+
 class MangaService {
   async getAll(host?: string): Promise<MangaListItem[]> {
     const dirs = await readdir(MEDIA_PATH, { withFileTypes: true });
@@ -109,6 +117,43 @@ class MangaService {
     return allMangas.filter((manga) =>
       manga.title.toLowerCase().includes(lowerQuery)
     );
+  }
+
+  async getStats(): Promise<Stats> {
+    const dirs = await readdir(MEDIA_PATH, { withFileTypes: true });
+    let totalManga = 0;
+    let totalChapters = 0;
+    let totalPages = 0;
+
+    for (const dir of dirs) {
+      if (dir.isDirectory()) {
+        const indexPath = join(MEDIA_PATH, dir.name, 'index.json');
+        try {
+          const data = await readFile(indexPath, 'utf-8');
+          const manga: Manga = JSON.parse(data);
+          totalManga++;
+          totalChapters += manga.chapters.length;
+          totalPages += manga.chapters.reduce(
+            (sum, ch) => sum + ch.pageCount,
+            0
+          );
+        } catch (error) {
+          console.error(`Error reading ${dir.name}:`, error);
+        }
+      }
+    }
+
+    return {
+      totalManga,
+      totalChapters,
+      totalPages,
+      averageChaptersPerManga:
+        totalManga > 0 ? Math.round((totalChapters / totalManga) * 10) / 10 : 0,
+      averagePagesPerChapter:
+        totalChapters > 0
+          ? Math.round((totalPages / totalChapters) * 10) / 10
+          : 0,
+    };
   }
 }
 

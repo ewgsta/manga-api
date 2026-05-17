@@ -30,3 +30,32 @@ export interface MangaDetail extends Manga {
 export interface ChapterDetail extends Chapter {
   imageUrls: string[];
 }
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  meta: {
+    timestamp: string;
+    responseTime: number;
+  };
+}
+
+export interface ListResponse<T> extends ApiResponse<T> {
+  meta: {
+    timestamp: string;
+    responseTime: number;
+    total: number;
+  };
+}
+
+export interface ErrorResponse {
+  success: false;
+  error: {
+    message: string;
+    code: string;
+  };
+  meta: {
+    timestamp: string;
+    responseTime: number;
+  };
+}

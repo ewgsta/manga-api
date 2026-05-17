@@ -1,10 +1,17 @@
 import { Hono } from 'hono';
+import { formatResponse } from '../middleware/response.middleware';
 
 export const healthRoutes = new Hono();
 
 healthRoutes.get('/', (c) => {
-  return c.json({
-    status: 'ok',
-    timestamp: new Date().toISOString(),
-  });
+  const startTime = c.get('startTime');
+  return c.json(
+    formatResponse(
+      {
+        status: 'ok',
+        uptime: process.uptime(),
+      },
+      startTime
+    )
+  );
 });
