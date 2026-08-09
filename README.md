@@ -1,21 +1,18 @@
 # Manga API
 
-Hono ile oluşturulmuş manga API projesi.
+A simple manga API project built with Hono.
 
-## Kurulum
-
+## Setup
 ```bash
 yarn install
 ```
 
-## Geliştirme
-
+## Development
 ```bash
 yarn dev
 ```
 
 ## Build
-
 ```bash
 yarn build
 yarn start
@@ -23,10 +20,10 @@ yarn start
 
 ## Endpoints
 
-- `GET /health` - Sağlık kontrolü
-- `GET /api/manga` - Tüm mangaları listele
-- `GET /api/manga/search?q=query` - Manga ara
-- `GET /api/manga/stats` - İstatistikler
-- `GET /api/manga/:id` - Manga detayı
-- `GET /api/manga/:id/chapters/:chapter` - Bölüm detayı
-- `GET /media/:mangaFolder/:chapter/:filename` - Görsel dosyası
+- `GET /health` - Health check
+- `GET /api/manga` - List all manga
+- `GET /api/manga/search?q=query` - Search for manga
+- `GET /api/manga/stats` - Statistics
+- `GET /api/manga/:id` - Manga details
+- `GET /api/manga/:id/chapters/:chapter` - Chapter details
+- `GET /media/:mangaFolder/:chapter/:filename` - Image file
